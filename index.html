@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Othman Moschee Spenden</title>
-<meta name="build" content="20261202091535-3204">
+<meta name="build" content="20261202101103-3204">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
@@ -232,7 +232,7 @@ function renderDaily(){
   // back: the latest donations, amount and time only
   const yest=new Date(now);yest.setUTCDate(now.getUTCDate()-1);const YK=yest.toISOString().slice(0,10);
   const last=DONATIONS.filter(x=>x.t).sort((a,b)=>(b.d+b.t).localeCompare(a.d+a.t)).slice(0,7);
-  $('f1').innerHTML=last.map((x,i)=>{const when=(x.d===TODAY?'Heute':x.d===YK?'Gestern':fTick.format(D(x.d)))+' · '+x.t.slice(0,5)+' Uhr';
+  $('f1').innerHTML=last.map((x,i)=>{const when=(x.d===TODAY?'Heute':x.d===YK?'Gestern':fTick.format(D(x.d)));
     return `<div class="it" style="animation-delay:${i*90}ms"><span class="amt">${eur.format(x.a)}</span><span class="when">${x.n?x.n+' · ':''}${when}</span></div>`}).join('');
   // front: quote of the day, chosen by the real calendar day so it changes at midnight
   const today=new Date(),dayNo=Math.floor((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(2026,0,1))/864e5);
