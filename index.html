@@ -1,6 +1,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Othman Moschee Spenden</title>
-<meta name="build" content="20261203195122-3289">
+<meta name="build" content="20261203195503-3289">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
@@ -155,7 +155,7 @@ body.mobile .tk{font-size:18px}
     </div>
     <div class="charts">
       <section class="glass panel feedpanel"><div class="head"><h2>Letzte Spenden<span class="ar">آخر التبرعات</span></h2></div><div class="feed" id="f1"></div></section>
-      <section class="glass panel"><div class="head"><h2>Spenden pro Monat<span class="ar">التبرعات الشهرية</span></h2></div><div class="chart" id="monthly"></div></section>
+      <section class="glass panel"><div class="head"><h2>Spenden pro Monat (in Euro)<span class="ar">التبرعات الشهرية (باليورو)</span></h2></div><div class="chart" id="monthly"></div></section>
     </div>
   </div>
 </div>
@@ -322,7 +322,7 @@ function renderMonthly(){
   let s=`<defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f9a6c"/><stop offset="1" stop-color="#0f6b4b"/></linearGradient></defs><line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="rgba(255,255,255,.15)"/>`;
   keys.forEach((k,i)=>{const cx=L+i*cw+cw/2,cur=k===mk;
     s+=`<rect class="grow" style="animation-delay:${i*90}ms" x="${cx-bw/2}" y="${y(vals[i])}" width="${bw}" height="${y(0)-y(vals[i])}" rx="${Math.min(10,bw/3)}" fill="${cur?'#efd79b':'url(#gb)'}"/>`;
-    s+=`<text class="fade" x="${cx}" y="${y(vals[i])-8}" text-anchor="middle" font-size="${fs}" font-weight="500" style="fill:${cur?'#efd79b':'rgba(255,255,255,.85)'}">${vals[i]>=1000?Math.round(vals[i]/1000)+'k':eur0.format(vals[i])}</text>`;
+    s+=`<text class="fade" x="${cx}" y="${y(vals[i])-8}" text-anchor="middle" font-size="${fs}" font-weight="500" style="fill:${cur?'#efd79b':'rgba(255,255,255,.85)'}">${eur0.format(vals[i])}</text>`;
     s+=`<text x="${cx}" y="${H-6}" text-anchor="middle" font-size="${fs}">${fM.format(D(k+'-15'))}</text>`});
   el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Spenden pro Monat, laufender Monat in Gold">${s}</svg>`;
 }
