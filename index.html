@@ -1,6 +1,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Othman Moschee Spenden</title>
-<meta name="build" content="20261203200116-3289">
+<meta name="build" content="20261203200358-3289">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
@@ -319,15 +319,18 @@ function renderMonthly(){
   const el=$('monthly'),W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
   const m={};DONATIONS.forEach(x=>{const k=x.d.slice(0,7);m[k]=(m[k]||0)+x.a});m[mk]=m[mk]||0;
   const keys=Object.keys(m).sort().slice(-6),vals=keys.map(k=>m[k]);
-  const top=Math.max(...vals,1),LBL=92,MINW=190,rowH=H/keys.length,bh=Math.min(54,rowH*.72),fs=20;
+  const top=Math.max(...vals,1)*1.08,LBL=66,VAL=112,X0=LBL,X1=W-VAL,rowH=H/keys.length,bh=22,fs=17;
   let s='';
+  [0,.25,.5,.75,1].forEach(f=>{const x=X0+(X1-X0)*f;
+    s+=`<line x1="${x}" x2="${x}" y1="0" y2="${H}" stroke="rgba(255,255,255,.07)" stroke-dasharray="3 6"/>`});
   keys.forEach((k,i)=>{
-    const cur=k===mk,y=i*rowH+(rowH-bh)/2,w=Math.max(MINW,(W-LBL-4)*vals[i]/top);
-    s+=`<text x="0" y="${y+bh/2+7}" font-size="${fs}" font-weight="500" style="fill:${cur?'#efd79b':'rgba(255,255,255,.85)'}">${fM.format(D(k+'-15'))}</text>`;
-    s+=`<rect x="${LBL}" y="${y}" width="${w}" height="${bh}" rx="${bh/2}" fill="${cur?'#efd79b':'url(#gb)'}"/>`;
-    s+=`<text class="fade" x="${LBL+18}" y="${y+bh/2+7}" font-size="${fs+2}" font-weight="700" style="fill:${cur?'#0b1512':'#ffffff'}">${eur0.format(vals[i])}</text>`;
+    const cur=k===mk,y=i*rowH+(rowH-bh)/2,w=Math.max(6,(X1-X0)*vals[i]/top),c=y+bh/2+6;
+    s+=`<text x="0" y="${c}" font-size="${fs}" font-weight="${cur?600:400}" style="fill:${cur?'#efd79b':'#9fb3ab'}">${fM.format(D(k+'-15'))}</text>`;
+    s+=`<rect x="${X0}" y="${y}" width="${X1-X0}" height="${bh}" rx="${bh/2}" fill="rgba(255,255,255,.05)"/>`;
+    s+=`<rect x="${X0}" y="${y}" width="${w}" height="${bh}" rx="${bh/2}" fill="${cur?'#efd79b':'url(#gb)'}"/>`;
+    s+=`<text x="${W}" y="${c}" text-anchor="end" font-size="${fs}" font-weight="600" style="fill:${cur?'#efd79b':'#ffffff'}">${eur0.format(vals[i])}</text>`;
   });
-  el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Spenden pro Monat in Euro"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f6b4b"/><stop offset="1" stop-color="#1f9a6c"/></linearGradient></defs>${s}</svg>`;
+  el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Spenden pro Monat in Euro"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f6b4b"/><stop offset="1" stop-color="#2aa877"/></linearGradient></defs>${s}</svg>`;
 }
 function renderCharts(){renderDaily();renderMonthly()}
 
